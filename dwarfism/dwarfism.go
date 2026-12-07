@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"../../../../sessions"
-	"../../../tools"
+	"github.com/5731la/imgsrvr/server/sessions"
+	"github.com/5731la/imgsrvr/server/selector/tools"
 	"github.com/gidoBOSSftw5731/log"
 )
 

@@ -2,7 +2,6 @@ package dwarfism
 
 import (
 	"database/sql"
-	"fmt"
 	"html/template"
 	"io/ioutil"
 	"math/rand"
@@ -10,8 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"../../../../sessions"
-	"../../../tools"
+	"github.com/5731la/imgsrvr/internal/dbconfig"
+	"github.com/5731la/imgsrvr/server/selector/tools"
+	"github.com/5731la/imgsrvr/server/sessions"
 	"github.com/gidoBOSSftw5731/log"
 )
 
@@ -44,9 +44,10 @@ func ShortPage(resp http.ResponseWriter, req *http.Request, config tools.Config,
 	//field := req.FormValue("fn")
 	//fmt.Println(field)
 	tData := tools.TData{
-		config.RecaptchaPubKey,
-		config.URLPrefix,
-		outputURL}
+		CaptchaPub:  config.RecaptchaPubKey,
+		URLPrefix:   config.URLPrefix,
+		ExtraString: outputURL,
+	}
 	//upload(resp, req)
 	//log.Traceln("Form data: ", field, "\ntData: ", tData)
 	err = pageTemplate.Execute(resp, tData)
@@ -63,7 +64,7 @@ func Biggify(resp http.ResponseWriter, req *http.Request, config tools.Config, u
 		http.Redirect(resp, req, "/dwarfism2.0", 301)
 	}
 
-	db, err := sql.Open("mysql", fmt.Sprintf("%s@tcp(127.0.0.1:3306)/ImgSrvr", config.SQLAcc))
+	db, err := sql.Open("mysql", dbconfig.DSN(config.SQLAcc))
 	if err != nil {
 		log.Error("Oh noez, could not connect to database")
 		tools.ErrorHandler(resp, req, 500, "I dont know what I'm doing")
@@ -108,7 +109,7 @@ func ShortResp(resp http.ResponseWriter, req *http.Request, config tools.Config)
 		longURL = "http://" + longURL
 	}
 
-	db, err := sql.Open("mysql", fmt.Sprintf("%s@tcp(127.0.0.1:3306)/ImgSrvr", config.SQLAcc))
+	db, err := sql.Open("mysql", dbconfig.DSN(config.SQLAcc))
 	if err != nil {
 		log.Error("Oh noez, could not connect to database")
 		tools.ErrorHandler(resp, req, 500, "I dont know what I'm doing")

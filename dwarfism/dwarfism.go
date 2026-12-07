@@ -44,9 +44,10 @@ func ShortPage(resp http.ResponseWriter, req *http.Request, config tools.Config,
 	//field := req.FormValue("fn")
 	//fmt.Println(field)
 	tData := tools.TData{
-		config.RecaptchaPubKey,
-		config.URLPrefix,
-		outputURL}
+		CaptchaPub:  config.RecaptchaPubKey,
+		URLPrefix:   config.URLPrefix,
+		ExtraString: outputURL,
+	}
 	//upload(resp, req)
 	//log.Traceln("Form data: ", field, "\ntData: ", tData)
 	err = pageTemplate.Execute(resp, tData)
